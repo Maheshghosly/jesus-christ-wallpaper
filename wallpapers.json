@@ -1,8 +1,56 @@
 [
   {
-    "id": 1,
+    "id": 9,
     "title": "1",
     "url": "https://cdn.jsdelivr.net/gh/Maheshghosly/jesus-christ-wallpaper@main/wallpapers/1.jpg",
     "rawUrl": "https://raw.githubusercontent.com/Maheshghosly/jesus-christ-wallpaper/main/wallpapers/1.jpg"
+  },
+  {
+    "id": 8,
+    "title": "2",
+    "url": "https://cdn.jsdelivr.net/gh/Maheshghosly/jesus-christ-wallpaper@main/wallpapers/2.jpg",
+    "rawUrl": "https://raw.githubusercontent.com/Maheshghosly/jesus-christ-wallpaper/main/wallpapers/2.jpg"
+  },
+  {
+    "id": 7,
+    "title": "3",
+    "url": "https://cdn.jsdelivr.net/gh/Maheshghosly/jesus-christ-wallpaper@main/wallpapers/3.jpg",
+    "rawUrl": "https://raw.githubusercontent.com/Maheshghosly/jesus-christ-wallpaper/main/wallpapers/3.jpg"
+  },
+  {
+    "id": 6,
+    "title": "4",
+    "url": "https://cdn.jsdelivr.net/gh/Maheshghosly/jesus-christ-wallpaper@main/wallpapers/4.jpg",
+    "rawUrl": "https://raw.githubusercontent.com/Maheshghosly/jesus-christ-wallpaper/main/wallpapers/4.jpg"
+  },
+  {
+    "id": 5,
+    "title": "5",
+    "url": "https://cdn.jsdelivr.net/gh/Maheshghosly/jesus-christ-wallpaper@main/wallpapers/5.jpg",
+    "rawUrl": "https://raw.githubusercontent.com/Maheshghosly/jesus-christ-wallpaper/main/wallpapers/5.jpg"
+  },
+  {
+    "id": 4,
+    "title": "6",
+    "url": "https://cdn.jsdelivr.net/gh/Maheshghosly/jesus-christ-wallpaper@main/wallpapers/6.jpg",
+    "rawUrl": "https://raw.githubusercontent.com/Maheshghosly/jesus-christ-wallpaper/main/wallpapers/6.jpg"
+  },
+  {
+    "id": 3,
+    "title": "7",
+    "url": "https://cdn.jsdelivr.net/gh/Maheshghosly/jesus-christ-wallpaper@main/wallpapers/7.jpg",
+    "rawUrl": "https://raw.githubusercontent.com/Maheshghosly/jesus-christ-wallpaper/main/wallpapers/7.jpg"
+  },
+  {
+    "id": 2,
+    "title": "8",
+    "url": "https://cdn.jsdelivr.net/gh/Maheshghosly/jesus-christ-wallpaper@main/wallpapers/8.jpg",
+    "rawUrl": "https://raw.githubusercontent.com/Maheshghosly/jesus-christ-wallpaper/main/wallpapers/8.jpg"
+  },
+  {
+    "id": 1,
+    "title": "9",
+    "url": "https://cdn.jsdelivr.net/gh/Maheshghosly/jesus-christ-wallpaper@main/wallpapers/9.jpg",
+    "rawUrl": "https://raw.githubusercontent.com/Maheshghosly/jesus-christ-wallpaper/main/wallpapers/9.jpg"
   }
 ]
