@@ -1,8 +1,14 @@
 [
   {
-    "id": 1,
+    "id": 2,
     "title": "1",
     "url": "https://cdn.jsdelivr.net/gh/Maheshghosly/jesus-christ-wallpaper@main/puzzles/1.png",
     "rawUrl": "https://raw.githubusercontent.com/Maheshghosly/jesus-christ-wallpaper/main/puzzles/1.png"
+  },
+  {
+    "id": 1,
+    "title": "5",
+    "url": "https://cdn.jsdelivr.net/gh/Maheshghosly/jesus-christ-wallpaper@main/puzzles/5.jpg",
+    "rawUrl": "https://raw.githubusercontent.com/Maheshghosly/jesus-christ-wallpaper/main/puzzles/5.jpg"
   }
 ]
