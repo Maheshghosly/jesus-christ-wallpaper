@@ -1,0 +1,77 @@
+name: Auto Update Wallpapers & Puzzles JSON
+
+on:
+  push:
+    paths:
+      - 'wallpapers/**'
+      - 'puzzles/**'
+      - 'wallpapers_thumb/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate wallpapers.json and puzzles.json
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+          const repo = process.env.GITHUB_REPOSITORY;
+          const branch = process.env.GITHUB_REF_NAME || "main";
+          const validExts = [".jpg", ".jpeg", ".png", ".webp", ".avif"];
+
+          function buildList(folder, thumbFolder) {
+            if (!fs.existsSync(folder)) return [];
+            const files = fs.readdirSync(folder)
+              .filter(f => validExts.some(ext => f.toLowerCase().endsWith(ext)))
+              .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+
+            const thumbs = new Map();
+            if (thumbFolder && fs.existsSync(thumbFolder)) {
+              for (const tf of fs.readdirSync(thumbFolder)) {
+                if (validExts.some(ext => tf.toLowerCase().endsWith(ext))) {
+                  thumbs.set(path.parse(tf).name.toLowerCase(), tf);
+                }
+              }
+            }
+
+            return files.map((f, i) => {
+              const base = path.parse(f).name;
+              const title = base.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim().replace(/\b\w/g, c => c.toUpperCase());
+              const encFile = encodeURIComponent(f);
+              const item = {
+                id: files.length - i,
+                title,
+                url: `https://cdn.jsdelivr.net/gh/${repo}@${branch}/${folder}/${encFile}`,
+                rawUrl: `https://raw.githubusercontent.com/${repo}/${branch}/${folder}/${encFile}`
+              };
+              const thumbFile = thumbs.get(base.toLowerCase());
+              if (thumbFile) {
+                item.thumb = `https://cdn.jsdelivr.net/gh/${repo}@${branch}/${thumbFolder}/${encodeURIComponent(thumbFile)}`;
+              }
+              return item;
+            }).sort((a, b) => b.id - a.id);
+          }
+
+          const wp = buildList("wallpapers", "wallpapers_thumb");
+          const pz = buildList("puzzles", "");
+          fs.writeFileSync("wallpapers.json", JSON.stringify(wp, null, 2), "utf8");
+          fs.writeFileSync("puzzles.json", JSON.stringify(pz, null, 2), "utf8");
+          console.log("Updated wallpapers.json:", wp.length, "| puzzles.json:", pz.length);
+          '
+
+      - name: Commit and push changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add wallpapers.json puzzles.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update wallpapers.json & puzzles.json [skip ci]" && git push)
